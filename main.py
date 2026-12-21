@@ -19,7 +19,7 @@ table = conn.execute(
 ).fetchone()
 
 if table is None:
-    csv_path = Path(_file_).parent / "DATA" / "raw.csv"
+    csv_path = Path(__file__).parent / "DATA" / "raw.csv"
     load_csv(conn, csv_path)
 
 st.title("CST1510 Data App")
