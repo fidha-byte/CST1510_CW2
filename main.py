@@ -1,3 +1,6 @@
+from pathlib import Path
+from app_model.records import load_csv
+
 import streamlit as st
 
 from app_model.db import connect_database
@@ -10,6 +13,14 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+
+table = conn.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+).fetchone()
+
+if table is None:
+    csv_path = Path(_file_).parent / "DATA" / "raw.csv"
+    load_csv(conn, csv_path)
 
 st.title("CST1510 Data App")
 
