@@ -1,25 +1,121 @@
-# <COVID-19 Reports and Statistics>
+<div align="center">
 
-<This app lets you check out COVID-19 stats, reports, and updates. It's an easy way to keep up all the countries cases and actually understand what the numbers mean.>
+# CST1510_CW2
 
-**Data:** <This data comes from an API key, the one Ive used is, https://disease.sh/v3/covid-19/countries>
+**This app lets you check out COVID-19 stats, reports, and updates, It's an easy way to keep up all the countries cases and actually understand what the numbers mean.**
 
-## Run it
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-```
-python -m pip install -r requirements.txt
-python fetch_data.py        # get the data from the API
-python load_data.py         # put it in the database
-streamlit run main.py       # start the app
-```
 
-To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and put your key in it (never upload that file).
+<img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
-## What is in it
+</div>
 
-| File | Job |
+---
+
+## About
+
+This application allows users to explore and analyze COVID-19 statistics across different countries through an interactive dashboard. It is designed for students, researchers and general users who want an easier way to search, compare and understand COVID-19 data. The application uses country-level data from the disease.sh API: https://disease.sh/v3/covid-19/countries.
+
+## Features
+
+- **Secure login** – registration and sign-in with bcrypt-hashed passwords
+- **SQLite database** – full CRUD using parameterised queries
+- **Data page** – filters, metrics and charts built with Streamlit
+- **AI chat page** – ask questions about the data using *(groq)*
+- **External data** – fetched and loaded automatically from *(API)*
+
+## Tech Stack
+
+| Area | Tools |
 |---|---|
-| `fetch_data.py` | gets the data from the API |
-| `load_data.py` | copies it into the database |
-| `main.py`, `pages/` | the Streamlit app |
-| `app_model/` | the code: database, users, data, login state, AI |
+| Language | Python 3.11 |
+| Web app | Streamlit |
+| Database | SQLite |
+| Security | bcrypt, Streamlit secrets |
+| Data | pandas, requests |
+| AI | *(Groq AI)* |
+
+## Getting Started
+
+**Prerequisites:** Python 3.11+ and Git.
+
+```bash
+git clone https://github.com/fidha-byte/CST1510_CW2
+cd your-repo
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python fetch_data.py               # download the data
+python load_data.py                # load it into the database
+streamlit run main.py
+```
+
+### Configuration
+
+API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
+
+```toml
+GROQ_API_KEY = "your-groq-api-key"
+```
+
+## Usage
+
+1. **Register** a new account and **log in**.
+2. Open the **Data** page to explore, filter and chart the data.
+3. Add, edit or delete records.
+4. Open the **Chat AI** page to ask questions about the data.
+
+<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
+
+## Project Structure
+
+```text
+CST1510_CW2/
+├── main.py              # Streamlit entry point (login / home)
+├── pages/
+│   ├── 1_Data.py        # Data dashboard and CRUD
+│   └── 2_Chat_AI.py     # AI chat assistant
+├── app_model/
+│   ├── db.py            # Database connection
+│   ├── schema.py        # Table definitions
+│   ├── users.py         # User registration and login
+│   └── records.py       # CRUD functions for records
+├── DATA/                # Raw data and SQLite file
+├── fetch_data.py        # Downloads data from the source
+├── load_data.py         # Cleans data and loads it into SQLite
+├── .streamlit/
+│   └── secrets.toml     # API keys (not committed)
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Security
+
+- Passwords are hashed and salted with **bcrypt**; plain-text passwords are never stored.
+- All SQL uses **parameterised queries** to prevent SQL injection.
+- API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
+- Protected pages check `st.session_state` and redirect logged-out users to the login page.
+
+## Deployment (optional)
+
+To deploy on **Streamlit Community Cloud**: https://cst1510cw2fidha.streamlit.app/
+
+1. Push the repository to GitHub.
+2. Create a new app at [share.streamlit.io](https://share.streamlit.io) and select `main.py`.
+3. Paste the contents of `secrets.toml` under *Settings → Secrets*.
+
+*If you do not deploy, delete this section and the Live App link above.*
+
+## Author
+
+**Fidha Fathima** · M01144822 · [GitHub](https://github.com/fidha-byte/CST1510_CW2)
+Built for **CST1510**, Middlesex University.
+
+## Acknowledgements
+
+- **Data:** *Disease.sh, Covid-19 API https://disease.sh/v3/covid-19/countries*
+- **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html),  [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
+- **Generative AI:** *ChatGPT was used as a tool to help identify and fix minor coding errors*
